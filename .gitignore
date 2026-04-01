@@ -9,3 +9,11 @@ test.py
 *.log
 wc_core.py
 releases
+
+# .NET / WinUI build artifacts
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
+*.pdb
