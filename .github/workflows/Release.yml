@@ -1,13 +1,13 @@
-name: 发行
+﻿name: 鍙戣
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "版本号"
+        description: "鐗堟湰鍙?
         required: true
         default: vx.x.x
       sign:
-        description: "签名"
+        description: "绛惧悕"
         type: boolean
         default: false
 
@@ -25,16 +25,16 @@ jobs:
       contents: write
 
     steps:
-      - name: 下载附件
+      - name: 涓嬭浇闄勪欢
         uses: actions/download-artifact@v4
         with:
           path: artifacts
 
-      - name: 压缩绿化版
+      - name: 鍘嬬缉缁垮寲鐗?
         run: |
-          zip -r WindowsCleaner.zip artifacts/WindowsCleaner
+          zip -r FluentCleaner.zip artifacts/FluentCleaner
 
-      - name: 发行
+      - name: 鍙戣
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ inputs.tag }}
@@ -42,5 +42,6 @@ jobs:
           draft: false
           make_latest: true
           files: |
-            WindowsCleaner.zip
-            artifacts/WindowsCleaner-amd64-Setup/*.exe
+            FluentCleaner.zip
+            artifacts/FluentCleaner-amd64-Setup/*.exe
+

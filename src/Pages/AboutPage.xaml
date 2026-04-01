@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="FluentCleaner.Pages.AboutPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="Transparent">
+<ScrollViewer Padding="36,24,36,24"><StackPanel Spacing="16" MaxWidth="700" HorizontalAlignment="Center">
+<TextBlock x:Name="PageTitleText" Text="关于" Style="{StaticResource TitleTextBlockStyle}"/>
+<Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="24" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"><StackPanel Spacing="12" HorizontalAlignment="Center"><Image Source="ms-appx:///Assets/AppIcon.ico" Width="64" Height="64" HorizontalAlignment="Center"/><TextBlock Text="FluentCleaner" Style="{StaticResource TitleTextBlockStyle}" HorizontalAlignment="Center"/><TextBlock x:Name="VersionText" Text="版本 5.1.0" Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center"/></StackPanel></Border>
+<Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"><StackPanel Spacing="8"><HyperlinkButton x:Name="GithubLink" Content="GitHub 仓库" NavigateUri="https://github.com/darkmatter2048/FluentCleaner"/><TextBlock Text="Licensed under GPL-3.0" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/></StackPanel></Border>
+<Button x:Name="CheckUpdateButton" Content="检查更新" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" Height="40" Click="CheckUpdateButton_Click"/>
+<InfoBar x:Name="StatusBar" IsOpen="False" Severity="Informational" Title="" Message="" IsClosable="True"/>
+</StackPanel></ScrollViewer></Page>

@@ -1,0 +1,9 @@
+<Project>
+  <!-- Pre-set assembly paths to prevent NuGet targets from using missing VS-only DLLs.
+       The actual task implementations are provided as inline tasks in Directory.Build.targets. -->
+  <PropertyGroup>
+    <AppxMSBuildToolsPath>$(MSBuildThisFileDirectory)build-stubs\</AppxMSBuildToolsPath>
+    <PriProjTaskAssembly>$(MSBuildThisFileDirectory)build-stubs\stub.dll</PriProjTaskAssembly>
+    <AppxMSBuildTaskAssembly>$(MSBuildThisFileDirectory)build-stubs\stub.dll</AppxMSBuildTaskAssembly>
+  </PropertyGroup>
+</Project>

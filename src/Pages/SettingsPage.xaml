@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="FluentCleaner.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer Padding="36,24,36,24">
+        <StackPanel Spacing="16" MaxWidth="700" HorizontalAlignment="Center">
+
+            <TextBlock x:Name="PageTitleText" Text="设置" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="ThemeTitleText" Text="主题" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Name="ThemeDescText" Text=""
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <ComboBox x:Name="ThemeCombo" Grid.Column="1" Width="140" SelectionChanged="ThemeCombo_SelectionChanged">
+                        <ComboBoxItem x:Name="ThemeLightItem" Content="亮色" />
+                        <ComboBoxItem x:Name="ThemeDarkItem" Content="暗色" />
+                        <ComboBoxItem x:Name="ThemeSystemItem" Content="跟随系统" />
+                    </ComboBox>
+                </Grid>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="LangTitleText" Text="语言" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Name="LangDescText" Text="切换中文/English显示"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <ComboBox x:Name="LanguageCombo" Grid.Column="1" Width="140" SelectionChanged="LanguageCombo_SelectionChanged">
+                        <ComboBoxItem Content="中文" />
+                        <ComboBoxItem Content="English" />
+                    </ComboBox>
+                </Grid>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="AboutTitleText" Text="关于" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Name="AboutDescText" Text=""
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <HyperlinkButton x:Name="GithubLink"
+                                     Content="GitHub 仓库"
+                                     NavigateUri="https://github.com/darkmatter2048/FluentCleaner" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+
+

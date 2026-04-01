@@ -1,0 +1,29 @@
+<Project>
+  <Target Name="_GenerateProjectPriFile" />
+  <Target Name="_GeneratePrisForPortableLibraries" />
+
+  <PropertyGroup>
+    <MakePriExeFullPath>$(MSBuildProgramFiles32)\Windows Kits\10\bin\10.0.26100.0\x64\makepri.exe</MakePriExeFullPath>
+    <_PriStagingDir>$(IntermediateOutputPath)pri-staging\</_PriStagingDir>
+  </PropertyGroup>
+
+  <Target Name="_GenerateResourcesPri" AfterTargets="Build">
+    <MakeDir Directories="$(_PriStagingDir)" />
+    <MakeDir Directories="$(_PriStagingDir)Assets" />
+
+    <ItemGroup>
+      <_PriStagingAssets Include="$(MSBuildProjectDirectory)\Assets\**" />
+      <_PriStagingPriFiles Include="$(TargetDir)Microsoft.UI.pri;$(TargetDir)Microsoft.UI.Xaml.Controls.pri" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(_PriStagingAssets)"
+          DestinationFolder="$(_PriStagingDir)Assets\%(RecursiveDir)"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="@(_PriStagingPriFiles)"
+          DestinationFolder="$(_PriStagingDir)"
+          SkipUnchangedFiles="true" />
+
+    <Exec Command="&quot;$(MakePriExeFullPath)&quot; new /pr &quot;$(_PriStagingDir).&quot; /cf &quot;$(MSBuildProjectDirectory)\priconfig.xml&quot; /of &quot;$(TargetDir)resources.pri&quot; /in &quot;$(TargetName)&quot; /o" />
+  </Target>
+</Project>

@@ -1,6 +1,7 @@
-blank_issues_enabled: true # 启用空白问题
+﻿blank_issues_enabled: true # 鍚敤绌虹櫧闂
 contact_links:
-  - name: 💬 问题与讨论 💬
-    url: https://github.com/darkmatter2048/WindowsCleaner/discussions
-    about: "🤝 有问题或想聊天？欢迎加入我们友好的社区讨论！"
+  - name: 馃挰 闂涓庤璁?馃挰
+    url: https://github.com/darkmatter2048/FluentCleaner/discussions
+    about: "馃 鏈夐棶棰樻垨鎯宠亰澶╋紵娆㈣繋鍔犲叆鎴戜滑鍙嬪ソ鐨勭ぞ鍖鸿璁猴紒"
+
 

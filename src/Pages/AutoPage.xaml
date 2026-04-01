@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="FluentCleaner.Pages.AutoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+    <ScrollViewer Padding="36,24,36,24">
+        <StackPanel Spacing="16" MaxWidth="700" HorizontalAlignment="Center">
+            <TextBlock x:Name="PageTitleText" Text="自动清理" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock x:Name="PageDescText" Text="配置自动清理策略。" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="EnableTitleText" Text="启用自动清理" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Name="EnableDescText" Text="启用后程序将按照策略自动执行清理" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <ToggleSwitch x:Name="EnableSwitch" Grid.Column="1" Toggled="EnableSwitch_Toggled" />
+                </Grid>
+            </Border>
+            <Border x:Name="ModeCard" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Visibility="Collapsed">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="ModeTitleText" Text="清理模式" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <ComboBox x:Name="ModeCombo" HorizontalAlignment="Stretch" SelectedIndex="0" SelectionChanged="ModeCombo_SelectionChanged">
+                        <ComboBoxItem x:Name="ModePeriodicItem" Content="定期清理" />
+                        <ComboBoxItem x:Name="ModeThresholdItem" Content="剩余空间不足时清理" />
+                    </ComboBox>
+                    <StackPanel x:Name="IntervalPanel" Spacing="4">
+                        <TextBlock x:Name="IntervalTitleText" Text="清理间隔（天）" />
+                        <NumberBox x:Name="IntervalBox" Minimum="1" Maximum="365" Value="7" SpinButtonPlacementMode="Compact" ValueChanged="IntervalBox_ValueChanged" />
+                    </StackPanel>
+                    <StackPanel x:Name="ThresholdPanel" Spacing="4" Visibility="Collapsed">
+                        <TextBlock x:Name="ThresholdTitleText" Text="剩余空间阈值（GB）" />
+                        <NumberBox x:Name="ThresholdBox" Minimum="1" Maximum="500" Value="10" SpinButtonPlacementMode="Compact" ValueChanged="ThresholdBox_ValueChanged" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border x:Name="PathsCard" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Visibility="Collapsed">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="PathsTitleText" Text="自定义清理路径" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Name="PathsDescText" Text="每行一个路径，清理时将删除路径下的所有文件" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    <TextBox x:Name="PathsBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100" LostFocus="PathsBox_LostFocus" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

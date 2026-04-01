@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="FluentCleaner.Pages.MorePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer Padding="36,24,36,24">
+        <StackPanel Spacing="16" MaxWidth="700" HorizontalAlignment="Center">
+            <TextBlock x:ConnectionId='2' x:Name="PageTitleText" Text="鏇村" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock x:ConnectionId='3' x:Name="PageDescText" Text=""
+                       Style="{StaticResource BodyTextBlockStyle}"
+                       TextWrapping="Wrap"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <TextBlock x:ConnectionId='10' x:Name="DiskCleanupTitleText" Text="纾佺洏娓呯悊" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:ConnectionId='11' x:Name="DiskCleanupDescText" Text=""
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Button x:ConnectionId='12' x:Name="DiskCleanupButton" Content="鎵撳紑纾佺洏娓呯悊"
+                            HorizontalAlignment="Stretch" Height="40"
+                                                      />
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <TextBlock x:ConnectionId='7' x:Name="DiskAnalyzeTitleText" Text="纾佺洏鍒嗘瀽" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:ConnectionId='8' x:Name="DiskAnalyzeDescText" Text=""
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Button x:ConnectionId='9' x:Name="DiskAnalyzeButton" Content="鎵撳紑纾佺洏鍒嗘瀽"
+                            HorizontalAlignment="Stretch" Height="40"
+                                                       />
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock x:ConnectionId='4' x:Name="AboutTitleText" Text="鍏充簬" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:ConnectionId='5' x:Name="AboutDescText" Text=""
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <HyperlinkButton x:ConnectionId='6' x:Name="GithubLink" Content="GitHub 仓库"
+                                     NavigateUri="https://github.com/darkmatter2048/FluentCleaner" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+
+
+
