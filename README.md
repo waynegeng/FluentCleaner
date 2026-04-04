@@ -71,6 +71,8 @@ dotnet publish .\src\FluentCleaner.csproj -c Release -r win-x64 --self-contained
 
 发版前请同步更新 [`src/FluentCleaner.csproj`](src/FluentCleaner.csproj) 中的 `<Version>`，与 tag 语义一致。安装程序显示版本由 workflow 传入的 tag（自动去掉前缀 `v`）覆盖 Inno 脚本中的默认版本宏。
 
+**工作流失败时怎么拿日志**：在仓库页打开 **Actions** → 点进失败的那次运行 → 点左侧 **Build** 任务 → 在右侧展开 **Compile installer (ISCC, full log)**（或 **Install Inno Setup** / **Publish** 等红色步骤），把展开后的**全文复制**发出来即可。也可以在该运行页面右上角 **⋯** 菜单选择 **Download log archive**，解压后打开对应的 `.txt`。
+
 ## 配置说明
 
 运行时配置文件位于：

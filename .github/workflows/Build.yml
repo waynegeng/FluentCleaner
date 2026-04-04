@@ -36,12 +36,34 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($v)) { $v = '1.0.0' }
           "version=$v" >> $env:GITHUB_OUTPUT
 
-      - name: Build Inno Setup installer
+      - name: Install Inno Setup
         if: ${{ inputs.inno }}
-        uses: Minionguyjpro/Inno-Setup-Action@v1.2.7
-        with:
-          path: installer/FluentCleaner.iss
-          options: /O+ /DMyAppVersion=${{ steps.version.outputs.version }}
+        run: choco install innosetup -y --no-progress
+
+      - name: Compile installer (ISCC, full log)
+        if: ${{ inputs.inno }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { throw "ISCC not found: $iscc" }
+          $iss = Join-Path $env:GITHUB_WORKSPACE "installer\FluentCleaner.iss"
+          $pub = (Join-Path $env:GITHUB_WORKSPACE "publish\win-x64").Replace('\', '/')
+          $ver = "${{ steps.version.outputs.version }}"
+          Write-Host "=== Inno / paths (for support logs) ==="
+          Write-Host "GITHUB_WORKSPACE=$env:GITHUB_WORKSPACE"
+          Write-Host "ISS=$iss"
+          Write-Host "PublishRoot=$pub"
+          Write-Host "MyAppVersion=$ver"
+          if (-not (Test-Path $pub)) { throw "Publish folder missing: $pub" }
+          Get-ChildItem $pub | Select-Object -First 15 Name, Length
+          Write-Host "=== FluentCleaner.iss (first 45 lines, UTF-8) ==="
+          Get-Content $iss -TotalCount 45 -Encoding UTF8
+          Write-Host "=== ISCC ==="
+          $isccArgs = @($iss, '/O+', "/DMyAppVersion=$ver", "/DPublishRoot=$pub")
+          & $iscc @isccArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem (Join-Path $env:GITHUB_WORKSPACE "installer\setup-output") -Filter *.exe
 
       - name: Upload portable build
         uses: actions/upload-artifact@v4
