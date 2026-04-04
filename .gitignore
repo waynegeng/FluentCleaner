@@ -9,7 +9,7 @@ test.py
 *.log
 wc_core.py
 releases
-installer/out/
+installer/setup-output/
 
 # .NET / WinUI build artifacts
 **/bin/

@@ -54,4 +54,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: FluentCleaner-amd64-Setup
-          path: installer/out/*.exe
+          path: installer/setup-output/*.exe

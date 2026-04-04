@@ -18,10 +18,10 @@ AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
-; 输出目录与 .iss 同级的子目录（避免 OutputDir=..\releases 在部分 CI 环境下报 Invalid filename）
-OutputDir=out
+; ASCII-only: non-English comments break ISCC on some CI runners (UTF-8 vs ANSI).
+OutputDir=setup-output
 OutputBaseFilename=FluentCleaner-x64-Setup
-Compression=lzma2/max
+Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 ArchitecturesAllowed=x64compatible

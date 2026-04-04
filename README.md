@@ -58,7 +58,7 @@ dotnet run --project .\src\FluentCleaner.csproj
 dotnet publish .\src\FluentCleaner.csproj -c Release -r win-x64 --self-contained true -o .\publish\win-x64
 ```
 
-随后在 Windows 上可用 [Inno Setup](https://jrsoftware.org/isinfo.php) 编译 `installer\FluentCleaner.iss`（需先完成上述 publish，安装包生成在 `installer\out\`）。
+随后在 Windows 上可用 [Inno Setup](https://jrsoftware.org/isinfo.php) 编译 `installer\FluentCleaner.iss`（需先完成上述 publish，安装包生成在 `installer\setup-output\`）。
 
 ## 通过 GitHub Actions 发版
 
