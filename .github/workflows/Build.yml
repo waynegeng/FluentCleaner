@@ -1,4 +1,5 @@
 ﻿name: BuildCore
+
 on:
   workflow_call:
     inputs:
@@ -6,72 +7,51 @@ on:
         required: false
         type: boolean
         default: false
-      sign:
+      app_version:
         required: false
-        type: boolean
-        default: false
+        type: string
+        default: "1.0.0"
 
 jobs:
   Build:
     runs-on: windows-latest
     steps:
-      - name: 浠撳簱妫€鍑?
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: 璁剧疆 Python 3.8
-        uses: actions/setup-python@v3
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
-          python-version: "3.8.0"
+          dotnet-version: "8.0.x"
 
-      - name: 瀹夎渚濊禆
+      - name: Publish (win-x64, self-contained)
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt -U nuitka==2.6.8 zstandard ordered-set
+          dotnet publish src/FluentCleaner.csproj -c Release -r win-x64 --self-contained true -o publish/win-x64
 
-      - name: 缂栬瘧
+      - name: Normalize version for installer
+        id: version
+        shell: pwsh
         run: |
-          python -m nuitka --mingw64 --assume-yes-for-downloads --standalone --windows-uac-admin --remove-output --windows-console-mode="disable" --jobs=8 --enable-plugins="pyqt5" --output-dir="dist" --main="wincleaner.py" --windows-icon-from-ico="icon.ico" --company-name="DaYe" --product-name="FluentCleaner" --file-version="5.0.0" --product-version="5.0" --file-description="FluentCleaner" --copyright="DaYe" --trademarks="DaYe"
+          $v = "${{ inputs.app_version }}" -replace '^v+', ''
+          if ([string]::IsNullOrWhiteSpace($v)) { $v = '1.0.0' }
+          "version=$v" >> $env:GITHUB_OUTPUT
 
-      - name: 绉诲姩鏂囦欢
-        run: move WCMain dist/wincleaner.dist/WCMain
-
-      - name: 涓婁紶鏈鍚嶇殑涓荤▼搴?
-        id: upload-unsigned-exe
-        uses: actions/upload-artifact@v4
-        with:
-          name: unsigned-exe
-          path: dist/wincleaner.dist/wincleaner.exe
-
-      - name: 鎻愪氦浠ｇ爜绛惧悕璇锋眰
-        if: ${{ inputs.sign }}
-        id: submit-signing-request
-        uses: signpath/github-action-submit-signing-request@v1.1
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: "FluentCleaner"
-          signing-policy-slug: "release-signing"
-          artifact-configuration-slug: "sign-exezip"
-          github-artifact-id: ${{ steps.upload-unsigned-exe.outputs.artifact-id }}
-          wait-for-completion: true
-          output-artifact-directory: dist/wincleaner.dist
-
-      - name: 涓婁紶鏂囦欢
-        uses: actions/upload-artifact@v4
-        with:
-          name: FluentCleaner
-          path: dist
-
-      - name: 鐢熸垚瀹夎鍖?
+      - name: Build Inno Setup installer
         if: ${{ inputs.inno }}
         uses: Minionguyjpro/Inno-Setup-Action@v1.2.7
         with:
-          path: script.iss
-          options: /O+
+          path: installer/FluentCleaner.iss
+          options: /O+ /DMyAppVersion=${{ steps.version.outputs.version }}
 
-      - name: 涓婁紶鏂囦欢
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FluentCleaner-portable
+          path: publish/win-x64/
+
+      - name: Upload installer
+        if: ${{ inputs.inno }}
         uses: actions/upload-artifact@v4
         with:
           name: FluentCleaner-amd64-Setup
           path: releases/*.exe
-

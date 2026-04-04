@@ -1,19 +1,20 @@
-name: 编译
+name: CI
+
 on:
   workflow_dispatch:
     inputs:
       inno:
-        description: "生成安装包"
+        description: "Build Inno installer"
         type: boolean
         default: false
-      sign:
-        description: "签名"
-        type: boolean
-        default: false
+      app_version:
+        description: "Version for installer metadata (e.g. 1.0.0 or v1.0.0)"
+        type: string
+        default: "1.0.0"
 
 jobs:
   Build:
     uses: ./.github/workflows/Build.yml
     with:
       inno: ${{ inputs.inno }}
-      sign: ${{ inputs.sign }}
+      app_version: ${{ inputs.app_version }}

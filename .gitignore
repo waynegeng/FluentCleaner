@@ -13,6 +13,7 @@ releases
 # .NET / WinUI build artifacts
 **/bin/
 **/obj/
+/publish/
 *.user
 *.suo
 *.cache

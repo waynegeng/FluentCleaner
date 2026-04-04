@@ -22,6 +22,7 @@ FluentCleaner 是一个基于 WinUI 3（Windows App SDK）的 Windows 清理与�
 
 ```text
 FluentCleaner/
+├─ installer/               # Inno Setup 安装脚本（CI 使用）
 ├─ src/
 │  ├─ Assets/               # 图标与视觉资源
 │  ├─ Pages/                # 页面层（主页/高级/更多/设置等）
@@ -49,13 +50,26 @@ dotnet build .\src\FluentCleaner.csproj -c Release
 dotnet run --project .\src\FluentCleaner.csproj
 ```
 
-## 构建发布
+## 构建发布产物（本地）
+
+自包含文件夹发布（与 CI portable zip 内容一致）：
 
 ```powershell
-dotnet publish .\src\FluentCleaner.csproj -c Release -r win-x64 --self-contained true
+dotnet publish .\src\FluentCleaner.csproj -c Release -r win-x64 --self-contained true -o .\publish\win-x64
 ```
 
-默认输出位于 `src\bin\...`。该目录是编译产物，可随时删除后重新生成，不影响源代码。
+随后在 Windows 上可用 [Inno Setup](https://jrsoftware.org/isinfo.php) 编译 `installer\FluentCleaner.iss`（需先完成上述 publish，输出安装包到仓库根目录 `releases\`）。
+
+## 通过 GitHub Actions 发版
+
+1. 将默认分支推送到 GitHub，并确保 **Settings → Actions → General** 中 Workflow 权限允许写入仓库内容（`contents: write`）。
+2. 在 **Actions** 中选择 **Release**，点击 **Run workflow**。
+3. 填写 **tag**（例如 `v1.0.0`）。若该 tag 尚不存在，Release 动作通常会在当前工作流提交的 ref 上创建该 tag（具体以 `softprops/action-gh-release` 行为为准）；若你希望 tag 指向特定提交，可先本地 `git tag` 并 `git push origin <tag>` 再运行工作流。
+4. 工作流会：`dotnet publish`（win-x64、自包含）、用 Inno 生成 `FluentCleaner-x64-Setup.exe`，并创建 GitHub Release，上传：
+   - `FluentCleaner-win-x64-portable.zip`：解压后直接运行 `FluentCleaner.exe`
+   - `FluentCleaner-x64-Setup.exe`：安装到 Program Files
+
+发版前请同步更新 [`src/FluentCleaner.csproj`](src/FluentCleaner.csproj) 中的 `<Version>`，与 tag 语义一致。安装程序显示版本由 workflow 传入的 tag（自动去掉前缀 `v`）覆盖 Inno 脚本中的默认版本宏。
 
 ## 配置说明
 
@@ -81,7 +95,3 @@ dotnet publish .\src\FluentCleaner.csproj -c Release -r win-x64 --self-contained
 - 业务逻辑集中在 `src/Services`
 - UI 层集中在 `src/Pages` 与 `src/MainWindow.xaml`
 - 新功能优先保持“逻辑与 UI 分离”，避免页面代码耦合系统命令细节
-
-## 许可证
-
-本项目采用仓库中的 `LICENSE` 许可证文件。
