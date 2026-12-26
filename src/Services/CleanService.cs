@@ -18,9 +18,14 @@ public static class CleanService
             CleanFolder(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Logs"));
             CleanBrowserCaches();
         });
-        RunMemReduct();
-        await Task.Delay(3000);
-        KillProcess("memreduct.exe");
+        using var memoryTool = RunMemReduct();
+        if (memoryTool != null)
+        {
+            await Task.Delay(3000);
+            try { if (!memoryTool.HasExited) memoryTool.Kill(); }
+            catch (InvalidOperationException) { }
+            catch (System.ComponentModel.Win32Exception) { }
+        }
         long after = GetCDriveUsedMB();
         return Math.Max(before - after, 0);
     }
@@ -67,6 +72,8 @@ public static class CleanService
         var path = Path.Combine(AppContext.BaseDirectory, "Tools", "SpaceSniffer.exe");
         if (File.Exists(path))
             Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+        else
+            OpenStorageSense();
     }
 
     public static (long TotalGB, long FreeGB, double UsedPercent) GetCDriveInfo()
@@ -136,11 +143,11 @@ public static class CleanService
         catch { }
     }
 
-    private static void RunMemReduct()
+    private static Process? RunMemReduct()
     {
         var path = Path.Combine(AppContext.BaseDirectory, "Tools", "memreduct.exe");
-        if (!File.Exists(path)) return;
-        Process.Start(new ProcessStartInfo
+        if (!File.Exists(path)) return null;
+        return Process.Start(new ProcessStartInfo
         {
             FileName = path,
             Arguments = "/clean /silent",
@@ -148,11 +155,6 @@ public static class CleanService
             Verb = "runas",
             WindowStyle = ProcessWindowStyle.Hidden
         });
-    }
-
-    private static void KillProcess(string name)
-    {
-        try { RunCommand("taskkill", $"/f /im {name}"); } catch { }
     }
 
     private static void RunCommand(string fileName, string arguments)

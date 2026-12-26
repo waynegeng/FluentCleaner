@@ -20,8 +20,8 @@ public sealed partial class ManualPage : Page
 
         Section1TitleText.Text = LocalizationService.T("立即加速", "Quick Boost");
         Section1BodyText.Text = LocalizationService.T(
-            "清理 Prefetch、Temp、Logs 与浏览器缓存，并调用 memreduct 释放内存。",
-            "Clean Prefetch, Temp, Logs and browser cache, then call memreduct.");
+            "清理 Prefetch、Temp、Logs 与浏览器缓存，如已配置则调用 Mem Reduct。",
+            "Clean Prefetch, Temp, Logs and browser cache, then run Mem Reduct if supplied.");
         Section1RiskText.Text = LocalizationService.T(
             "风险：可能删除临时缓存文件。",
             "Risk: temporary cache files may be removed.");
@@ -44,8 +44,8 @@ public sealed partial class ManualPage : Page
 
         Section4TitleText.Text = LocalizationService.T("更多工具", "More Tools");
         Section4BodyText.Text = LocalizationService.T(
-            "磁盘清理调用 cleanmgr，磁盘分析调用 SpaceSniffer。",
-            "Disk Cleanup calls cleanmgr, Disk Analyze calls SpaceSniffer.");
+            "磁盘清理调用 cleanmgr，磁盘分析优先使用自备的 SpaceSniffer，否则打开 Windows 存储设置。",
+            "Disk Cleanup calls cleanmgr, Disk Analyze opens SpaceSniffer if supplied or Windows Storage settings otherwise.");
     }
 }
 

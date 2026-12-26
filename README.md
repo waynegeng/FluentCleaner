@@ -5,9 +5,15 @@
 
 FluentCleaner 是一个基于 WinUI 3（Windows App SDK）的 Windows 清理与优化工具，使用 .NET 8 开发，界面遵循 Fluent Design 风格。
 
+## 许可与可选工具
+
+项目沿用 [GPLv3](LICENSE)，贡献记录与上游信息见 [NOTICE](NOTICE)。本次修订不再分发 SpaceSniffer 和 Mem Reduct，历史版本未改动。请从干净的输出目录构建，避免旧文件混入安装包。
+
+默认可以清理缓存、查看系统信息和打开 Windows 存储设置。如需使用第三方工具，请按各自条款获取可信副本，自行放在程序目录的 `Tools` 子目录下，文件名分别为 `SpaceSniffer.exe` 和 `memreduct.exe`。请勿将个人添加的工具打入发布包。
+
 ## 功能概览
 
-- 一键加速：清理常见缓存并触发内存整理流程
+- 一键加速：清理常见缓存，可配合自备的 Mem Reduct 整理内存
 - 深度清理：扩展清理系统下载缓存、临时文件与自定义路径
 - 系统信息：展示内存占用、C 盘容量与使用率
 - 高级功能：休眠开关、分页文件迁移/重置、目录迁移（符号链接）
@@ -30,7 +36,7 @@ FluentCleaner/
 │  ├─ Assets/               # 图标与视觉资源
 │  ├─ Pages/                # 页面层（主页/高级/更多/设置等）
 │  ├─ Services/             # 业务与系统服务
-│  ├─ Tools/                # 运行时工具与设置文件
+│  ├─ Tools/                # 设置文件（第三方工具需自备）
 │  ├─ App.xaml              # 全局资源、应用级样式
 │  ├─ MainWindow.xaml       # 主窗口与导航框架
 │  └─ FluentCleaner.csproj  # 项目文件

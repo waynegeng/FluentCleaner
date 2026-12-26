@@ -204,13 +204,13 @@ public sealed partial class CleanPage : Page
     private void ApplyLocalizedTexts()
     {
         PageTitleText.Text = LocalizationService.T("优化加速", "Home");
-        PageDescText.Text = LocalizationService.T("清理临时文件并优化内存占用。", "Clean temp files and improve responsiveness.");
+        PageDescText.Text = LocalizationService.T("清理临时文件，可选用 Mem Reduct。", "Clean temporary files, optionally using Mem Reduct.");
         MemoryTitleText.Text = LocalizationService.T("内存占用", "Memory Usage");
         DiskTitleText.Text = LocalizationService.T("C 盘空间", "C Drive Space");
         BoostButton.Content = LocalizationService.T("立即加速", "Quick Boost");
         DeepCleanButton.Content = LocalizationService.T("深度清理", "Deep Clean");
         NotesTitleText.Text = LocalizationService.T("功能说明", "Feature Notes");
-        Note1Text.Text = LocalizationService.T("立即加速：清理常见缓存并释放内存，速度快、风险低。", "Quick Boost: clears common caches and releases memory.");
+        Note1Text.Text = LocalizationService.T("立即加速：清理常见缓存。如已配置 Mem Reduct，同时整理内存。", "Quick Boost clears caches and runs Mem Reduct if supplied.");
         Note2Text.Text = LocalizationService.T("深度清理：清理范围更广（含系统下载缓存与临时后缀文件），建议先保存工作。", "Deep Clean: broader cleanup scope, save your work first.");
         BusyHintText.Text = LocalizationService.T("清理过程中请勿关闭程序。", "Please keep the app open during cleanup.");
     }

@@ -24,7 +24,7 @@ public sealed partial class MorePage : Page
         DiskCleanupDescText.Text = LocalizationService.T("打开 Windows 内置 cleanmgr 工具进行系统清理。", "Open built-in cleanmgr for cleanup.");
         DiskCleanupButton.Content = LocalizationService.T("打开磁盘清理", "Open Disk Cleanup");
         DiskAnalyzeTitleText.Text = LocalizationService.T("磁盘分析", "Disk Analyze");
-        DiskAnalyzeDescText.Text = LocalizationService.T("使用 SpaceSniffer 进行磁盘占用可视化分析。", "Visualize disk usage with SpaceSniffer.");
+        DiskAnalyzeDescText.Text = LocalizationService.T("打开自备的 SpaceSniffer，未安装时打开 Windows 存储设置。", "Open your copy of SpaceSniffer or fall back to Windows Storage settings.");
         DiskAnalyzeButton.Content = LocalizationService.T("打开磁盘分析", "Open Disk Analyzer");
         AboutTitleText.Text = LocalizationService.T("关于", "About");
         AboutDescText.Text = LocalizationService.T("FluentCleaner (WinUI 3 重构版)。", "FluentCleaner (WinUI 3 rebuilt version).");

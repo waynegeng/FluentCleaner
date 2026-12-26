@@ -19,3 +19,4 @@ installer/setup-output/
 *.suo
 *.cache
 *.pdb
+/src/Tools/*.exe
