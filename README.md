@@ -1,5 +1,8 @@
 # FluentCleaner
 
+> [!WARNING]
+> 本项目已停止维护。使用清理或迁移功能前，请先备份重要数据。
+
 FluentCleaner 是一个基于 WinUI 3（Windows App SDK）的 Windows 清理与优化工具，使用 .NET 8 开发，界面遵循 Fluent Design 风格。
 
 ## 功能概览
