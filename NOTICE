@@ -3,10 +3,13 @@ FluentCleaner
 This project retains the GNU GPL version 3 (see LICENSE). It incorporates
 work by darkmatter2048, TC999, vladelaina and other contributors.
 Project history: https://github.com/waynegeng/FluentCleaner/commits/main/
-Upstream: https://github.com/darkmatter2048/FluentCleaner
+Upstream: https://github.com/darkmatter2048/WindowsCleaner/tree/209d770ebad1e7ea92bb10b1057be005ae820e5c
 
 The WinUI adaptation is maintained in the history of waynegeng/FluentCleaner.
 This revision removes the bundled SpaceSniffer and Mem Reduct binaries.
 Neither is covered by this project's license. Users may supply their own
 legitimately obtained copies locally under the terms supplied by each vendor.
 Do not redistribute those copies as part of FluentCleaner.
+
+For separate reuse of original contributions by waynegeng, see
+licenses/waynegeng-MIT.txt. The combined application remains under GPLv3.

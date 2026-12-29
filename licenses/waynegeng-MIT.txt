@@ -1,0 +1,43 @@
+Separate MIT license for original contributions by waynegeng
+
+Repository: https://github.com/waynegeng/FluentCleaner
+Source revision: 4e97c640b1be785448228c52952b1d7d44ed35af
+Base revision (excluded): 209d770ebad1e7ea92bb10b1057be005ae820e5c
+
+The "Software" in the MIT License below consists only of original code,
+tests, build scripts and documentation authored and owned by waynegeng
+in the identified revision, added after the base revision.
+The grant covers only the author's own expression, including in files with multiple contributors.
+It excludes upstream material and other contributors' work. Git history
+identifies changes but moving or adapting third-party code does not
+transfer ownership.
+
+Examples include original WinUI code added under src/ and installer
+logic in installer/FluentCleaner.iss. The grant excludes upstream code
+ported to WinUI, inherited settings, icons, binaries and vendor tools.
+
+This independent license permits separate reuse of the covered portions.
+The combined project remains under GPL-3.0 (see LICENSE).
+All existing licenses and third-party notices remain in effect.
+
+MIT License
+
+Copyright (c) 2026 waynegeng
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

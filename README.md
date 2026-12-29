@@ -9,6 +9,8 @@ FluentCleaner 是一个基于 WinUI 3（Windows App SDK）的 Windows 清理与�
 
 项目沿用 [GPLv3](LICENSE)，贡献记录与上游信息见 [NOTICE](NOTICE)。本次修订不再分发 SpaceSniffer 和 Mem Reduct，历史版本未改动。请从干净的输出目录构建，避免旧文件混入安装包。
 
+waynegeng 对自己享有著作权的原创部分另行授予 [MIT 许可](licenses/waynegeng-MIT.txt)，可按该许可单独复用。例如 WinUI 界面和安装脚本中的原创代码。由上游移植的代码、原有配置、图标及第三方工具保留各自的许可。项目整体仍适用 GPL-3.0。
+
 默认可以清理缓存、查看系统信息和打开 Windows 存储设置。如需使用第三方工具，请按各自条款获取可信副本，自行放在程序目录的 `Tools` 子目录下，文件名分别为 `SpaceSniffer.exe` 和 `memreduct.exe`。请勿将个人添加的工具打入发布包。
 
 ## 功能概览
